@@ -1,0 +1,104 @@
+import 'package:collection/collection.dart';
+
+class Pessoa {
+  String _nome;
+  int? _idade;
+  DateTime? _dataNascimento;
+  double _altura;
+    
+  Pessoa(this._nome, this._altura);
+  
+  Pessoa.dataNascimento(this._nome, this._dataNascimento, this._altura){
+    _idade = _calcularIdade(_dataNascimento!);
+  }
+  
+  String get nome => _nome;
+  
+  int _calcularIdade(DateTime nascimento) {
+  DateTime hoje = DateTime.now();
+  int idade = hoje.year - nascimento.year;
+
+  return idade;
+}
+
+  @override
+  String toString(){
+  return "$_nome ($_dataNascimento, $_altura, $_idade)";
+  }
+}
+
+class Agenda {
+  List<Pessoa> _pessoas = [];
+  
+  void armazenarPessoas(Pessoa p){
+    if (_pessoas.length < 2){
+      _pessoas.add(p);
+      print("Adicionado");
+    }else{
+      print("Agenda cheia");
+    }
+  }
+  
+  bool removerPessoas(Pessoa p){
+    int tamAntes = _pessoas.length;
+    _pessoas.removeWhere((p) => p.nome == p.nome);
+    return _pessoas.length < tamAntes;
+  }
+  
+  Pessoa? buscaPessoa(String nome){
+   return _pessoas.firstWhereOrNull((p) => p.nome == nome);
+  }
+  
+  void printAgenda(){
+    for(int i = 0; i < _pessoas.length; i++){
+      print("[$i] ${_pessoas[i]}");
+    }
+  }
+  
+  void printPessoa(int index){
+    if(index >= 0 && index < _pessoas.length){
+      print(_pessoas[index]);
+    }else{
+      print("Index inválido");
+    }
+  }
+}
+
+
+
+void main(){
+  Pessoa p1 = new Pessoa.dataNascimento("Eduardo", DateTime(2005, 10, 20), 1.75);
+  Pessoa p2 = new Pessoa.dataNascimento("Amanda", DateTime(2006, 11, 24), 1.60);
+  Agenda agenda = new Agenda();
+  
+  agenda.armazenarPessoas(p1);
+  agenda.armazenarPessoas(p2);
+  
+  /*
+  agenda.printPessoa(0);
+  agenda.printPessoa(3);
+  
+  var achado = agenda.buscaPessoa("Eduardo");
+  if (achado != null) {
+    print("Encontrado: $achado");
+  } else {
+    print("Pessoa não encontrada");
+  }
+  
+  achado = agenda.buscaPessoa("João");
+  if (achado != null) {
+    print("Encontrado: $achado");
+  } else {
+    print("Pessoa não encontrada");
+  }
+  
+  agenda.armazenarPessoas(p3);
+  agenda.printAgenda();
+  if(agenda.removerPessoas(p1)){
+    print("Removido");
+  }else{
+    print("Remoção não concluida");
+  }
+  */
+  
+}
