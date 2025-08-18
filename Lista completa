@@ -1,0 +1,172 @@
+//import 'package:collection/collection.dart';
+
+class Pessoa {
+  String _nome;
+  int? _idade;
+  DateTime? _dataNascimento;
+  double _altura;
+
+  Pessoa(this._nome, this._altura);
+
+  Pessoa.dataNascimento(this._nome, this._dataNascimento, this._altura) {
+    _idade = _calcularIdade(_dataNascimento!);
+  }
+
+  String get nome => _nome;
+
+  int _calcularIdade(DateTime nascimento) {
+    DateTime hoje = DateTime.now();
+    int idade = hoje.year - nascimento.year;
+
+    return idade;
+  }
+
+  @override
+  String toString() {
+    return "$_nome ($_dataNascimento, $_altura, $_idade)";
+  }
+  
+  //Set diferenciar objetos
+  @override
+  bool operator ==(Object other) =>
+    other is Pessoa && other.nome == nome;
+  
+  @override
+  int get hashCode => nome.hashCode;
+}
+
+class Funcionario extends Pessoa {
+  double _salario;
+  
+  Funcionario(String nome, double altura, this._salario)
+    : super(nome, altura);
+  
+  Funcionario.dataNascimento(String nome, DateTime dataNascimento, double altura, this._salario)
+    : super.dataNascimento(nome, dataNascimento, altura);
+  
+  double get salario => _salario;
+  
+  set salario(double valor){
+    if(valor > 0){
+      _salario = valor;
+    }
+  }
+  
+  @override
+  String toString(){
+    return "${super.toString()} | Salário: $_salario";
+  }
+}
+/*
+class Agenda {
+  List<Pessoa> _pessoas = [];
+  
+  void armazenarPessoas(Pessoa p){
+    if (_pessoas.length < 2){
+      _pessoas.add(p);
+      print("Adicionado");
+    }else{
+      print("Agenda cheia");
+    }
+  }
+  
+  bool removerPessoas(Pessoa p){
+    int tamAntes = _pessoas.length;
+    _pessoas.removeWhere((p) => p.nome == p.nome);
+    return _pessoas.length < tamAntes;
+  }
+  
+  Pessoa? buscaPessoa(String nome){
+   return _pessoas.firstWhereOrNull((p) => p.nome == nome);
+  }
+  
+  void printAgenda(){
+    for(int i = 0; i < _pessoas.length; i++){
+      print("[$i] ${_pessoas[i]}");
+    }
+  }
+  
+  void printPessoa(int index){
+    if(index >= 0 && index < _pessoas.length){
+      print(_pessoas[index]);
+    }else{
+      print("Index inválido");
+    }
+  }
+}
+
+class AgendaSet {
+  final Set<Pessoa> _pessoas = {};
+  
+  void armazenarPessoa(Pessoa p){
+    if (_pessoas.length < 2){
+      bool added = _pessoas.add(p);
+      if(added){
+        print("Adicionado");
+       }else{
+        print("Pessoa já está na agenda");
+      }
+    }else{
+      print("Agenda cheia");
+    }
+  }
+  
+  bool removerPessoas(String nome){
+    int tamAntes = _pessoas.length;
+    _pessoas.removeWhere((p) => p.nome == nome);
+    return _pessoas.length < tamAntes;
+  }
+  
+  Pessoa? buscaPessoa(String nome){
+   return _pessoas.firstWhereOrNull((p) => p.nome == nome);
+  }
+  
+  void printAgenda(){
+    for(var p in _pessoas){
+      print(p);
+    }
+  }
+}
+*/
+
+void main() {
+  
+  var f1 = Funcionario("Eduardo", 1.75, 3000);
+  var f2 = Funcionario.dataNascimento("Amanda", DateTime(2006, 11, 24), 1.60, 5000);
+  
+  print(f1);
+  print(f2);
+  
+  /*
+  Pessoa p1 = new Pessoa.dataNascimento("Eduardo", DateTime(2005, 10, 20), 1.75);
+  Pessoa p2 = new Pessoa.dataNascimento("Amanda", DateTime(2006, 11, 24), 1.60);
+  Pessoa p3 = new Pessoa.dataNascimento("Teste", DateTime(2006, 11, 24), 1.60);
+  AgendaSet agenda = new AgendaSet();
+
+  agenda.armazenarPessoa(p1);
+  agenda.armazenarPessoa(p2);
+  
+  var achado = agenda.buscaPessoa("Eduardo");
+  if (achado != null) {
+    print("Encontrado: $achado");
+  } else {
+    print("Pessoa não encontrada");
+  }
+  
+  achado = agenda.buscaPessoa("João");
+  if (achado != null) {
+    print("Encontrado: $achado");
+  } else {
+    print("Pessoa não encontrada");
+  }
+  
+  agenda.armazenarPessoa(p3);
+  agenda.printAgenda();
+  if(agenda.removerPessoas(p1.nome)){
+    print("Removido");
+  }else{
+    print("Remoção não concluida");
+  }
+  agenda.printAgenda();
+  */
+}
